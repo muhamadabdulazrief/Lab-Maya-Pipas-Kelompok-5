@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Laboratorium virtual untuk mempelajari biodiesel dari minyak jelantah melalui materi, simulator, kalkulator, dan kuis interaktif." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Lab Maya — Biodiesel dari Minyak Jelantah</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#hero">Lewati ke konten utama</a>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" aria-label="Navigasi utama">
+  <a class="nav-logo" href="#hero">🧪 Lab Maya</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#hero" class="nav-link active" data-section="hero">Beranda</a></li>
+    <li><a href="#alat-bahan" class="nav-link" data-section="alat-bahan">Alat & Bahan</a></li>
+    <li><a href="#k3" class="nav-link" data-section="k3">K3 Lab</a></li>
+    <li><a href="#proses" class="nav-link" data-section="proses">Proses</a></li>
+    <li><a href="#simulator" class="nav-link" data-section="simulator">Simulator</a></li>
+    <li><a href="#kalkulator" class="nav-link" data-section="kalkulator">Kalkulator</a></li>
+    <li><a href="#kuis" class="nav-link" data-section="kuis">Kuis</a></li>
+  </ul>
+  <button class="nav-toggle" type="button" onclick="toggleMenu()" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-links">☰</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="section hero-section">
+  <div class="hero-bg-anim"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Virtual Laboratory</div>
+    <h1 class="hero-title">Lab Maya<br><span class="hero-accent">Biodiesel</span></h1>
+    <p class="hero-sub">Simulasi pembuatan biodiesel dari minyak jelantah secara interaktif. Pelajari proses transesterifikasi, K3 lab, dan hitung stoikiometri secara langsung.</p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num" id="co2-hero">0</span>
+        <span class="stat-label">kg CO₂ diselamatkan</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Tahap Proses</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">60°C</span>
+        <span class="stat-label">Suhu Optimal</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToSection('#alat-bahan')">Mulai Belajar →</button>
+      <button class="btn-secondary" onclick="scrollToSection('#simulator')">Coba Simulator</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="flask-container">
+      <div class="flask">
+        <div class="liquid" id="hero-liquid"></div>
+        <div class="bubbles">
+          <span class="bubble"></span>
+          <span class="bubble"></span>
+          <span class="bubble"></span>
+        </div>
+      </div>
+      <div class="flask-label">Biodiesel ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ALAT & BAHAN ===== -->
+<section id="alat-bahan" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Step 01</span>
+      <h2>Alat & Bahan</h2>
+      <p>Semua yang kamu butuhkan sebelum masuk lab</p>
+    </div>
+    <div class="ab-grid">
+      <div class="ab-card alat-card">
+        <div class="ab-icon">🔬</div>
+        <h3>Alat Laboratorium</h3>
+        <ul class="ab-list">
+          <li class="ab-item" onclick="showDetail('erlenmeyer')">
+            <span class="ab-dot"></span>Erlenmeyer 250 mL
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('beaker')">
+            <span class="ab-dot"></span>Gelas Beaker 500 mL
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('hotplate')">
+            <span class="ab-dot"></span>Hotplate + Magnetic Stirrer
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('termometer')">
+            <span class="ab-dot"></span>Termometer (0–100°C)
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('corong')">
+            <span class="ab-dot"></span>Corong Pisah 500 mL
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('timbangan')">
+            <span class="ab-dot"></span>Timbangan Digital (0,01 g)
+            <span class="ab-info">ⓘ</span>
+          </li>
+        </ul>
+      </div>
+      <div class="ab-card bahan-card">
+        <div class="ab-icon">⚗️</div>
+        <h3>Bahan Kimia</h3>
+        <ul class="ab-list">
+          <li class="ab-item" onclick="showDetail('jelantah')">
+            <span class="ab-dot bahan"></span>Minyak Jelantah (disaring)
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('metanol')">
+            <span class="ab-dot bahan"></span>Metanol (CH₃OH)
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('naoh')">
+            <span class="ab-dot bahan"></span>NaOH / KOH (katalis)
+            <span class="ab-info">ⓘ</span>
+          </li>
+          <li class="ab-item" onclick="showDetail('akuades')">
+            <span class="ab-dot bahan"></span>Akuades (H₂O)
+            <span class="ab-info">ⓘ</span>
+          </li>
+        </ul>
+        <div class="rasio-box">
+          <h4>📐 Rasio Standar (per 100 mL minyak)</h4>
+          <div class="rasio-row"><span>Metanol</span><strong>20 mL (20%)</strong></div>
+          <div class="rasio-row"><span>NaOH</span><strong>1 g (1%)</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal Detail -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ===== K3 LAB ===== -->
+<section id="k3" class="section k3-section">
+  <div class="container">
+    <div class="section-header light">
+      <span class="section-tag">Step 02</span>
+      <h2>Keselamatan & Kesehatan Kerja</h2>
+      <p>K3 bukan formalitas — ini nyawamu</p>
+    </div>
+
+    <!-- APD Checker -->
+    <div class="apd-checker">
+      <h3>🛡️ Cek APD Sebelum Masuk Lab</h3>
+      <p class="apd-sub">Centang semua APD wajib untuk lanjut ke praktikum</p>
+      <div class="apd-grid">
+        <label class="apd-item">
+          <input type="checkbox" class="apd-check" id="apd-jas" onchange="checkAPD()"/>
+          <div class="apd-card">
+            <span class="apd-emoji">🥼</span>
+            <span>Jas Lab</span>
+          </div>
+        </label>
+        <label class="apd-item">
+          <input type="checkbox" class="apd-check" id="apd-sarung" onchange="checkAPD()"/>
+          <div class="apd-card">
+            <span class="apd-emoji">🧤</span>
+            <span>Sarung Tangan</span>
+          </div>
+        </label>
+        <label class="apd-item">
+          <input type="checkbox" class="apd-check" id="apd-kacamata" onchange="checkAPD()"/>
+          <div class="apd-card">
+            <span class="apd-emoji">🥽</span>
+            <span>Kacamata</span>
+          </div>
+        </label>
+        <label class="apd-item">
+          <input type="checkbox" class="apd-check" id="apd-masker" onchange="checkAPD()"/>
+          <div class="apd-card">
+            <span class="apd-emoji">😷</span>
+            <span>Masker</span>
+          </div>
+        </label>
+      </div>
+      <div class="apd-status" id="apd-status" aria-live="polite">
+        <span class="apd-warning">⚠️ Lengkapi APD terlebih dahulu!</span>
+      </div>
+    </div>
+
+    <aside class="safety-notice" role="note">
+      <strong>Catatan keselamatan:</strong> halaman ini hanya simulasi pembelajaran. Jangan mencoba proses atau menangani metanol dan bahan korosif tanpa pengawasan langsung guru serta fasilitas laboratorium yang sesuai.
+    </aside>
+
+    <!-- Bahaya Kimia -->
+    <div class="bahaya-grid">
+      <div class="bahaya-card methanol">
+        <div class="bahaya-icon">🔥</div>
+        <h4>Metanol</h4>
+        <div class="bahaya-tag">Mudah Terbakar + Beracun</div>
+        <p>Titik nyala −11°C. Jauhkan dari api. Jika terhirup: segera ke udara segar. Jika tertelan: RACUN — hubungi dokter.</p>
+      </div>
+      <div class="bahaya-card naoh">
+        <div class="bahaya-icon">⚠️</div>
+        <h4>NaOH / KOH</h4>
+        <div class="bahaya-tag">Korosif</div>
+        <p>Dapat membakar kulit dan mata. Jika terkena kulit: bilas 15 menit dengan air mengalir. Jangan campur dengan asam.</p>
+      </div>
+      <div class="bahaya-card minyak">
+        <div class="bahaya-icon">🌡️</div>
+        <h4>Minyak Panas</h4>
+        <div class="bahaya-tag">Bahaya Suhu Tinggi</div>
+        <p>Minyak di atas 60°C dapat memercik. Gunakan penjepit. Jangan meninggalkan hotplate tanpa pengawasan.</p>
+      </div>
+    </div>
+
+    <!-- Larangan -->
+    <div class="larangan-box">
+      <h3>🚫 Dilarang di Laboratorium</h3>
+      <div class="larangan-grid">
+        <div class="larangan-item"><span>🍔</span> Makan & minum di dalam lab</div>
+        <div class="larangan-item"><span>📱</span> Main HP saat menuang bahan</div>
+        <div class="larangan-item"><span>🏃</span> Berlari di area lab</div>
+        <div class="larangan-item"><span>👃</span> Mencium bahan kimia langsung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROSES ===== -->
+<section id="proses" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Step 03</span>
+      <h2>Proses Transesterifikasi</h2>
+      <p>5 tahap pembuatan biodiesel dari jelantah</p>
+    </div>
+
+    <div class="steps-wrapper">
+      <div class="steps-timeline">
+        <div class="step-item active" data-step="1" role="button" tabindex="0" aria-pressed="true" onclick="activateStep(1)">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <h4>Penyaringan & Pemanasan</h4>
+            <span>Minyak jelantah → 60°C</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="2" role="button" tabindex="0" aria-pressed="false" onclick="activateStep(2)">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <h4>Pembuatan Metoksida</h4>
+            <span>Metanol + NaOH</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="3" role="button" tabindex="0" aria-pressed="false" onclick="activateStep(3)">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <h4>Reaksi Transesterifikasi</h4>
+            <span>Aduk 60 menit @ 60°C</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="4" role="button" tabindex="0" aria-pressed="false" onclick="activateStep(4)">
+          <div class="step-num">4</div>
+          <div class="step-info">
+            <h4>Pemisahan Lapisan</h4>
+            <span>Diamkan 24 jam</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="5" role="button" tabindex="0" aria-pressed="false" onclick="activateStep(5)">
+          <div class="step-num">5</div>
+          <div class="step-info">
+            <h4>Pencucian & Pengeringan</h4>
+            <span>Biodiesel bersih ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-detail-box">
+        <div class="step-detail active" id="step-detail-1">
+          <div class="step-visual process-illustration illustration-filter" role="img" aria-label="Ilustrasi minyak jelantah melewati filter lalu menjadi minyak yang lebih bersih">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="638" height="208" rx="18" fill="#effaf3"/>
+              <path d="M70 45h100l-10 110q-40 24-80 0L70 45Z" fill="#fff" stroke="#28664b" stroke-width="4"/>
+              <path d="M77 100h86l-6 53q-37 18-74 0l-6-53Z" fill="#eab308" opacity=".8"/>
+              <circle cx="102" cy="127" r="5" fill="#80552e"/><circle cx="128" cy="143" r="4" fill="#80552e"/><circle cx="143" cy="116" r="3" fill="#80552e"/>
+              <path d="M195 100h62m-15-15 15 15-15 15" fill="none" stroke="#20a66a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M282 48h120l-55 67v39h-10v-39l-55-67Z" fill="#fff" stroke="#28664b" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M303 75h78l-34 40h-10l-34-40Z" fill="#f4d57d"/>
+              <path d="M347 155v22q0 12 12 12h70" fill="none" stroke="#28664b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M445 83h105l-9 83q-43 23-87 0l-9-83Z" fill="#fff" stroke="#28664b" stroke-width="4"/>
+              <path d="M451 124h93l-5 41q-41 19-82 0l-6-41Z" fill="#eab308" opacity=".8"/>
+              <path d="M438 72h119" stroke="#28664b" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="illustration-caption"><span>Minyak jelantah</span><span>Disaring</span><span>Minyak lebih bersih</span></div>
+          </div>
+          <h3>Tahap 1: Penyaringan & Pemanasan Jelantah</h3>
+          <div class="step-desc">
+            <p>Minyak jelantah mengandung partikel sisa makanan yang harus dibuang sebelum reaksi. Saring dengan kain kasa atau filter kertas.</p>
+            <div class="step-param">
+              <div class="param"><span>🌡️ Suhu Target</span><strong>60°C</strong></div>
+              <div class="param"><span>⏱️ Durasi</span><strong>±15 menit</strong></div>
+              <div class="param"><span>🎯 Tujuan</span><strong>Menurunkan viskositas</strong></div>
+            </div>
+            <div class="step-tip">💡 Minyak yang sudah dipanaskan akan lebih encer dan mudah bereaksi dengan metoksida.</div>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail-2">
+          <div class="step-visual process-illustration illustration-mix" role="img" aria-label="Ilustrasi metanol dan katalis dicampurkan menjadi larutan metoksida">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="638" height="208" rx="18" fill="#f2f7ff"/>
+              <path d="M66 54h90l-7 112q-38 22-76 0L66 54Z" fill="#fff" stroke="#42618a" stroke-width="4"/>
+              <path d="M73 112h76l-4 52q-34 17-68 0l-4-52Z" fill="#7dd3fc" opacity=".82"/>
+              <path d="M194 104h47m-11-12 12 12-12 12" fill="none" stroke="#3983c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="286" cy="107" r="35" fill="#fff" stroke="#3983c8" stroke-width="4"/>
+              <path d="M286 89v36m-18-18h36" stroke="#3983c8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M333 104h50m-12-12 12 12-12 12" fill="none" stroke="#3983c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M431 56h130l-12 110q-53 23-106 0l-12-110Z" fill="#fff" stroke="#42618a" stroke-width="4"/>
+              <path d="M440 111h112l-7 53q-49 18-98 0l-7-53Z" fill="#facc15" opacity=".8"/>
+              <circle cx="470" cy="140" r="5" fill="#f97316"/><circle cx="494" cy="129" r="5" fill="#f97316"/><circle cx="519" cy="145" r="5" fill="#f97316"/>
+              <path d="M476 80q20-18 40 0" fill="none" stroke="#3983c8" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="illustration-caption"><span>Metanol</span><span>+</span><span>Katalis</span><span>Larutan metoksida</span></div>
+          </div>
+          <h3>Tahap 2: Pembuatan Larutan Metoksida</h3>
+          <div class="step-desc">
+            <p>Metoksida adalah campuran metanol + NaOH yang akan bertindak sebagai reaktan utama dalam reaksi transesterifikasi.</p>
+            <div class="step-param">
+              <div class="param"><span>🧪 Metanol</span><strong>20% dari minyak</strong></div>
+              <div class="param"><span>⚗️ NaOH</span><strong>1% dari minyak</strong></div>
+              <div class="param"><span>⚠️ Perhatian</span><strong>Eksotermis!</strong></div>
+            </div>
+            <div class="step-tip">💡 Reaksi NaOH + Metanol menghasilkan panas. Aduk pelan-pelan sampai larut sempurna.</div>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail-3">
+          <div class="step-visual process-illustration illustration-reaction" role="img" aria-label="Diagram sederhana trigliserida dan metanol bereaksi membentuk FAME dan gliserol">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="638" height="208" rx="18" fill="#fff9e9"/>
+              <circle cx="95" cy="101" r="42" fill="#fde68a" stroke="#b7791f" stroke-width="4"/>
+              <text x="95" y="107" text-anchor="middle" fill="#713f12" font-size="17" font-weight="700">Minyak</text>
+              <text x="95" y="167" text-anchor="middle" fill="#536274" font-size="14">Trigliserida</text>
+              <text x="171" y="107" text-anchor="middle" fill="#52606d" font-size="25" font-weight="700">+</text>
+              <circle cx="228" cy="101" r="34" fill="#dbeafe" stroke="#5680b8" stroke-width="4"/>
+              <text x="228" y="107" text-anchor="middle" fill="#29466b" font-size="17" font-weight="700">CH₃OH</text>
+              <path d="M284 101h86m-16-16 16 16-16 16" fill="none" stroke="#d28b19" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="429" cy="75" r="31" fill="#fde68a" stroke="#b7791f" stroke-width="4"/>
+              <circle cx="429" cy="137" r="25" fill="#fde68a" stroke="#b7791f" stroke-width="4"/>
+              <text x="429" y="80" text-anchor="middle" fill="#713f12" font-size="15" font-weight="700">FAME</text>
+              <text x="429" y="142" text-anchor="middle" fill="#713f12" font-size="12" font-weight="700">FAME</text>
+              <text x="487" y="109" text-anchor="middle" fill="#52606d" font-size="25" font-weight="700">+</text>
+              <path d="M538 71h55m-8-8 9 8-9 8M538 101h55m-8-8 9 8-9 8M538 131h55m-8-8 9 8-9 8" fill="none" stroke="#20a66a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="564" y="170" text-anchor="middle" fill="#536274" font-size="14">Gliserol</text>
+            </svg>
+            <div class="illustration-caption"><span>Trigliserida + metanol</span><span>Reaksi</span><span>FAME + gliserol</span></div>
+          </div>
+          <h3>Tahap 3: Reaksi Transesterifikasi</h3>
+          <div class="step-desc">
+            <p>Ini adalah inti prosesnya. Trigliserida dalam minyak bereaksi dengan metoksida menghasilkan FAME (Fatty Acid Methyl Ester) = biodiesel + gliserol.</p>
+            <div class="step-param">
+              <div class="param"><span>🌡️ Suhu</span><strong>60°C konstan</strong></div>
+              <div class="param"><span>⏱️ Durasi</span><strong>60 menit</strong></div>
+              <div class="param"><span>🔄 Kecepatan</span><strong>300–500 rpm</strong></div>
+            </div>
+            <div class="step-formula">
+              Trigliserida + 3 CH₃OH → 3 FAME + Gliserol
+            </div>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail-4">
+          <div class="step-visual process-illustration illustration-separation" role="img" aria-label="Ilustrasi campuran yang terpisah menjadi lapisan biodiesel di atas dan gliserol di bawah">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="638" height="208" rx="18" fill="#f6f3ff"/>
+              <path d="M251 39h138l-13 30-28 31v42l-19 25v15h-18v-15l-19-25v-42l-28-31-13-30Z" fill="#fff" stroke="#65558d" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M267 72h106l-20 23h-66l-20-23Z" fill="#facc15"/>
+              <path d="M289 101h62v41l-15 20h-32l-15-20v-41Z" fill="#a66b42"/>
+              <path d="M320 163v23" stroke="#65558d" stroke-width="5" stroke-linecap="round"/>
+              <path d="M183 76h-77m12-12-12 12 12 12M458 76h77m-12-12 12 12-12 12" fill="none" stroke="#65558d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="28" y="60" width="118" height="38" rx="19" fill="#fff3bf"/>
+              <text x="87" y="85" text-anchor="middle" fill="#79550b" font-size="15" font-weight="700">Biodiesel</text>
+              <rect x="494" y="60" width="118" height="38" rx="19" fill="#efe9ff"/>
+              <text x="553" y="85" text-anchor="middle" fill="#55437d" font-size="15" font-weight="700">Gliserol</text>
+              <text x="320" y="202" text-anchor="middle" fill="#536274" font-size="13">Diamkan hingga dua lapisan terlihat</text>
+            </svg>
+            <div class="illustration-caption"><span>Lapisan atas: biodiesel</span><span>Dipisahkan</span><span>Lapisan bawah: gliserol</span></div>
+          </div>
+          <h3>Tahap 4: Pemisahan Lapisan</h3>
+          <div class="step-desc">
+            <p>Setelah reaksi, campuran akan membentuk 2 lapisan berdasarkan densitas. Biodiesel lebih ringan dan berada di lapisan atas.</p>
+            <div class="step-param">
+              <div class="param"><span>⏱️ Waktu</span><strong>24 jam diam</strong></div>
+              <div class="param"><span>⬆️ Lapisan Atas</span><strong>Biodiesel (kuning)</strong></div>
+              <div class="param"><span>⬇️ Lapisan Bawah</span><strong>Gliserol (cokelat)</strong></div>
+            </div>
+            <div class="step-tip">💡 Gunakan corong pisah untuk memisahkan. Buka keran perlahan agar gliserol keluar dulu.</div>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail-5">
+          <div class="step-visual process-illustration illustration-wash" role="img" aria-label="Ilustrasi pencucian biodiesel dengan air lalu pengeringan">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="638" height="208" rx="18" fill="#eefaff"/>
+              <path d="M112 54h105l-8 111q-44 22-89 0l-8-111Z" fill="#fff" stroke="#39758a" stroke-width="4"/>
+              <path d="M120 111h89l-5 53q-40 18-79 0l-5-53Z" fill="#facc15" opacity=".82"/>
+              <path d="M133 77c0-11 13-22 13-22s13 11 13 22a13 13 0 1 1-26 0ZM171 89c0-8 9-16 9-16s9 8 9 16a9 9 0 1 1-18 0Z" fill="#38bdf8"/>
+              <path d="M253 104h74m-14-14 14 14-14 14" fill="none" stroke="#2383a5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M397 55h105l-8 110q-44 22-89 0l-8-110Z" fill="#fff" stroke="#39758a" stroke-width="4"/>
+              <path d="M405 120h89l-5 44q-40 18-79 0l-5-44Z" fill="#facc15" opacity=".86"/>
+              <circle cx="544" cy="73" r="26" fill="#fde68a" stroke="#e9a926" stroke-width="4"/>
+              <path d="M544 34v-12m0 102v-12m39-39h12m-102 0h12m66-27 9-9m-72 72 9-9m54 0 9 9m-72-72 9 9" stroke="#e9a926" stroke-width="4" stroke-linecap="round"/>
+              <path d="M511 146h66" stroke="#39758a" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="illustration-caption"><span>Bilas hingga bersih</span><span>→</span><span>Keringkan</span></div>
+          </div>
+          <h3>Tahap 5: Pencucian & Pengeringan</h3>
+          <div class="step-desc">
+            <p>Biodiesel masih mengandung residu sabun, metanol, dan katalis. Cuci dengan akuades hangat sampai air cucian jernih.</p>
+            <div class="step-param">
+              <div class="param"><span>💧 Air Cucian</span><strong>Akuades 50°C</strong></div>
+              <div class="param"><span>🔁 Ulangan</span><strong>3–5× sampai jernih</strong></div>
+              <div class="param"><span>🌡️ Pengeringan</span><strong>105°C, 30 menit</strong></div>
+            </div>
+            <div class="step-tip">💡 Biodiesel yang sudah bersih berwarna kuning keemasan dan transparan. Siap digunakan!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="assistant-panel" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <div class="assistant-avatar" aria-hidden="true">🧠</div>
+        <div>
+          <h3 id="assistant-title">Asisten Praktikum</h3>
+          <p>Teman belajar untuk memahami tiap tahap</p>
+        </div>
+        <span class="assistant-mode">Mode lokal</span>
+      </div>
+      <p class="assistant-disclaimer">Jawaban dibuat dari materi di website ini dan tidak menggantikan instruksi guru atau SOP laboratorium.</p>
+
+      <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="assistant-message assistant-reply">
+          <span class="assistant-speaker">Asisten</span>
+          <p>Halo! Saya bisa membantu menjelaskan tahap yang sedang dipilih, istilah penting, dan pengingat keselamatan. Coba pilih pertanyaan di bawah.</p>
+        </div>
+      </div>
+
+      <div class="assistant-suggestions" aria-label="Contoh pertanyaan">
+        <button class="assistant-suggestion" type="button" data-question="Jelaskan tahap ini">Jelaskan tahap ini</button>
+        <button class="assistant-suggestion" type="button" data-question="Apa arti transesterifikasi?">Apa arti transesterifikasi?</button>
+        <button class="assistant-suggestion" type="button" data-question="Apa yang perlu diperhatikan soal keselamatan?">Pengingat keselamatan</button>
+      </div>
+
+      <form class="assistant-form" id="assistant-form">
+        <label class="sr-only" for="assistant-input">Tulis pertanyaan tentang praktikum</label>
+        <input id="assistant-input" name="question" type="text" maxlength="300" autocomplete="off" placeholder="Tanyakan sesuatu tentang tahap ini..." required />
+        <button type="submit" aria-label="Kirim pertanyaan">Kirim <span aria-hidden="true">➤</span></button>
+      </form>
+      <p class="assistant-context" id="assistant-context">Konteks: Tahap 1 — Penyaringan & Pemanasan</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== SIMULATOR SUHU ===== -->
+<section id="simulator" class="section sim-section">
+  <div class="container">
+    <div class="section-header light">
+      <span class="section-tag">Fitur Interaktif</span>
+      <h2>Simulator Suhu Reaksi</h2>
+      <p>Geser suhu dan lihat pengaruhnya terhadap hasil biodiesel</p>
+    </div>
+
+    <div class="sim-wrapper">
+      <div class="sim-controls">
+        <div class="sim-temp-display">
+          <div class="temp-num" id="temp-display">60</div>
+          <div class="temp-unit">°C</div>
+        </div>
+        <input type="range" min="30" max="80" value="60" class="temp-slider" id="temp-slider" aria-label="Suhu simulasi reaksi"
+               oninput="updateSimulator(this.value)" />
+        <div class="temp-marks">
+          <span>30°C</span><span>45°C</span><span>60°C</span><span>70°C</span><span>80°C</span>
+        </div>
+      </div>
+
+      <div class="sim-result">
+        <div class="sim-flask-wrap">
+          <div class="sim-flask" id="sim-flask">
+            <div class="sim-liquid" id="sim-liquid"></div>
+            <div class="sim-layer" id="sim-layer"></div>
+          </div>
+          <div class="sim-flame" id="sim-flame">🔥</div>
+        </div>
+
+        <div class="sim-info" id="sim-info" aria-live="polite">
+          <div class="sim-badge" id="sim-badge">✅ Optimal</div>
+          <h4 id="sim-title">Suhu Optimal!</h4>
+          <p id="sim-desc">Reaksi transesterifikasi berjalan sempurna. Biodiesel terbentuk maksimal ~95% yield.</p>
+          <div class="sim-meters">
+            <div class="meter-row">
+              <span>Yield Biodiesel</span>
+              <div class="meter-bar"><div class="meter-fill" id="meter-yield"></div></div>
+              <span id="meter-yield-val">95%</span>
+            </div>
+            <div class="meter-row">
+              <span>Pembentukan Sabun</span>
+              <div class="meter-bar"><div class="meter-fill red" id="meter-sabun"></div></div>
+              <span id="meter-sabun-val">2%</span>
+            </div>
+            <div class="meter-row">
+              <span>Penguapan Metanol</span>
+              <div class="meter-bar"><div class="meter-fill orange" id="meter-uap"></div></div>
+              <span id="meter-uap-val">5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode Gagal / Peringatan -->
+    <div class="danger-alert" id="danger-alert" hidden>
+      <div class="danger-content">
+        <div class="danger-icon" id="danger-icon">💥</div>
+        <h3 id="danger-title">Suhu Terlalu Tinggi!</h3>
+        <p id="danger-msg">Metanol menguap habis pada suhu ini. Reaksi gagal dan terbentuk banyak sabun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KALKULATOR ===== -->
+<section id="kalkulator" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Fitur Hitung</span>
+      <h2>Kalkulator Biodiesel</h2>
+      <p>Masukkan volume minyak jelantah dan dapatkan hitungan stoikiometri otomatis</p>
+    </div>
+
+    <div class="calc-wrapper">
+      <div class="calc-input-box">
+        <h3>📥 Input</h3>
+        <div class="calc-field">
+          <label for="calc-minyak">Volume Minyak Jelantah</label>
+          <div class="input-group">
+            <input type="number" id="calc-minyak" value="100" min="10" max="5000" step="any" inputmode="decimal" aria-describedby="calc-help calc-error" oninput="hitungBiodiesel()"/>
+            <span class="input-unit">mL</span>
+          </div>
+          <p class="field-help" id="calc-help">Masukkan volume antara 10–5.000 mL.</p>
+          <p class="field-error" id="calc-error" role="status" aria-live="polite"></p>
+        </div>
+        <div class="calc-field">
+          <label for="calc-katalis">Jenis Katalis</label>
+          <select id="calc-katalis" onchange="hitungBiodiesel()">
+            <option value="naoh">NaOH</option>
+            <option value="koh">KOH</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="calc-rasio">Rasio Metanol</label>
+          <select id="calc-rasio" onchange="hitungBiodiesel()">
+            <option value="0.20">20% (Standar)</option>
+            <option value="0.25">25% (Tinggi)</option>
+            <option value="0.15">15% (Rendah)</option>
+          </select>
+        </div>
+        <button class="btn-primary full-btn" onclick="hitungBiodiesel()">🔢 Hitung Sekarang</button>
+      </div>
+
+      <div class="calc-result-box">
+        <h3>📤 Hasil Perhitungan</h3>
+        <div class="calc-results" id="calc-results">
+          <div class="result-row">
+            <div class="result-icon">🫙</div>
+            <div class="result-info">
+              <span class="result-label">Minyak Jelantah</span>
+              <span class="result-val" id="res-minyak">100 mL</span>
+            </div>
+          </div>
+          <div class="result-row highlight">
+            <div class="result-icon">🧪</div>
+            <div class="result-info">
+              <span class="result-label">Metanol (CH₃OH)</span>
+              <span class="result-val" id="res-metanol">20 mL</span>
+            </div>
+          </div>
+          <div class="result-row highlight">
+            <div class="result-icon">⚗️</div>
+            <div class="result-info">
+              <span class="result-label">NaOH / KOH</span>
+              <span class="result-val" id="res-katalis">1,00 g</span>
+            </div>
+          </div>
+          <div class="result-row success">
+            <div class="result-icon">🌿</div>
+            <div class="result-info">
+              <span class="result-label">Estimasi Biodiesel</span>
+              <span class="result-val" id="res-biodiesel">~85 mL</span>
+            </div>
+          </div>
+          <div class="result-row">
+            <div class="result-icon">🫧</div>
+            <div class="result-info">
+              <span class="result-label">Estimasi Gliserol</span>
+              <span class="result-val" id="res-gliserol">~15 mL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jejak Karbon -->
+        <div class="carbon-box">
+          <div class="carbon-icon">🌍</div>
+          <div class="carbon-info">
+            <h4>Jejak Karbon Diselamatkan</h4>
+            <p id="carbon-text">Dengan 100 mL jelantah, kamu menyelamatkan <strong id="carbon-val">0,27 kg CO₂</strong> dari atmosfer!</p>
+          </div>
+          <p class="calc-disclaimer">Angka ini adalah perkiraan edukatif, bukan resep produksi atau jaminan hasil laboratorium.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KUIS ===== -->
+<section id="kuis" class="section kuis-section">
+  <div class="container">
+    <div class="section-header light">
+      <span class="section-tag">Uji Pemahaman</span>
+      <h2>Kuis Interaktif</h2>
+      <p>7 soal tentang biodiesel dan K3 lab</p>
+    </div>
+
+    <div class="kuis-wrapper" id="kuis-wrapper">
+      <!-- Progress -->
+      <div class="kuis-progress">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="kuis-progress-fill"></div>
+        </div>
+        <span id="kuis-progress-text">Soal 1 / 7</span>
+      </div>
+
+      <!-- Soal -->
+      <div class="kuis-card" id="kuis-card">
+        <div class="kuis-num" id="kuis-num">01</div>
+        <h3 class="kuis-question" id="kuis-question">Loading...</h3>
+        <div class="kuis-options" id="kuis-options"></div>
+        <div class="kuis-feedback" id="kuis-feedback" aria-live="polite" hidden></div>
+        <button class="btn-primary kuis-next" id="kuis-next" onclick="nextSoal()" hidden>Soal Berikutnya →</button>
+      </div>
+
+      <!-- Hasil -->
+      <div class="kuis-result" id="kuis-result" hidden>
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <h3 id="result-judul">Luar Biasa!</h3>
+        <div class="score-circle">
+          <span id="score-display">7/7</span>
+        </div>
+        <p id="result-pesan">Kamu menguasai materi biodiesel dengan sangat baik!</p>
+        <div class="co2-reward" id="co2-reward"></div>
+        <button class="btn-primary" onclick="resetKuis()">🔄 Coba Lagi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="page-pagination" id="page-pagination" aria-label="Navigasi halaman">
+  <button class="page-nav-button page-prev" id="page-prev" type="button" aria-label="Buka halaman sebelumnya">
+    <span aria-hidden="true">←</span> Sebelumnya
+  </button>
+  <div class="page-progress">
+    <span class="page-count" id="page-count" aria-live="polite">Halaman 1 dari 7</span>
+    <div class="page-progress-track" role="progressbar" id="page-progress" aria-label="Progres halaman" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+      <span class="page-progress-fill" id="page-progress-fill"></span>
+    </div>
+  </div>
+  <button class="page-nav-button page-next" id="page-next" type="button" aria-label="Buka halaman berikutnya">
+    Berikutnya <span aria-hidden="true">→</span>
+  </button>
+</nav>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">🧪 Lab Maya</div>
+        <p>Virtual Laboratory Biodiesel dari Minyak Jelantah. Dibuat untuk pembelajaran kimia yang interaktif dan menyenangkan.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <a href="#alat-bahan">Alat & Bahan</a>
+        <a href="#k3">K3 Lab</a>
+        <a href="#proses">Proses</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#kalkulator">Kalkulator</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+      <div class="footer-info">
+        <h4>Tentang Proyek</h4>
+        <p>🌿 Biodiesel dari Jelantah<br/>♻️ Kimia Ramah Lingkungan<br/>🔬 Transesterifikasi<br/>📊 Simulasi Interaktif</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Lab Maya — Proyek Kimia Interaktif</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
